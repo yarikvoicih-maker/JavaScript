@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Практична робота: об'єкти</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f3f3fb; max-width: 900px; margin: 30px auto; padding: 15px; }
+        h1, h2 { color: #293e68; }
+        h1 { text-align: center; }
+        section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; }
+        button { background: #3956d5; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; margin: 4px 0; }
+        pre { background: #eceefa; padding: 12px; font: inherit; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Практична робота: об'єкти</h1>
+    <section>
+        <h2>Задача 1. Об'єкт</h2>
+        <p>Створення об'єкта «Студент» та виведення інформації про нього.</p>
+        <button onclick="showStudent()">Показати інформацію</button>
+        <pre id="result1"></pre>
+    </section>
+    <section>
+        <h2>Задача 2. Столиці світу</h2>
+        <p>Сортування столиць за алфавітом та кількістю населення. Населення наведено приблизно, для навчального прикладу.</p>
+        <button onclick="sortNames()">За алфавітом</button>
+        <button onclick="sortPopulation()">За населенням</button>
+        <h3>За алфавітом</h3>
+        <pre id="result2"></pre>
+        <h3>За населенням (від меншого до більшого)</h3>
+        <pre id="result3"></pre>
+    </section>
+    <script>
+        // Задача 1. Створення об'єкта з методом
+        let student = {
+            name: 'Ярослав',
+            course: 1,
+            specialty: 'Інженерія програмного забезпечення',
+            info: function() {
+                return 'Ім’я: ' + this.name + '\nКурс: ' + this.course +
+                    '\nСпеціальність: ' + this.specialty;
+            }
+        };
+
+        function showStudent() {
+            document.getElementById('result1').textContent = student.info();
+        }
+
+        // Задача 2. Об'єкт зі столицями та населенням
+        let capitals = {
+            'Київ': 3000000,
+            'Варшава': 1860000,
+            'Берлін': 3800000,
+            'Париж': 2100000,
+            'Рим': 2750000,
+            'Прага': 1400000,
+            'Відень': 2000000,
+            'Мадрид': 3400000
+        };
+
+        function sortNames() {
+            let names = Object.keys(capitals);
+            names.sort(function(a, b) {
+                return a.localeCompare(b, 'uk');
+            });
+            let result = '';
+            for (let i = 0; i < names.length; i++) {
+                result += names[i] + '\n';
+            }
+            document.getElementById('result2').textContent = result;
+        }
+
+        function sortPopulation() {
+            let names = Object.keys(capitals);
+            names.sort(function(a, b) {
+                return capitals[a] - capitals[b];
+            });
+            let result = '';
+            for (let i = 0; i < names.length; i++) {
+                result += names[i] + ' — ' + capitals[names[i]] + ' осіб\n';
+            }
+            document.getElementById('result3').textContent = result;
+        }
+    </script>
+</body>
+</html>
