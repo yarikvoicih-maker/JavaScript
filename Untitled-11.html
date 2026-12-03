@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота: масиви</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f3f3fb; color: #333; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+        h1, h2 { color: #293e68; }
+        h1 { text-align: center; }
+        section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; }
+        button { background: #3956d5; color: white; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; }
+        pre { background: #eceefa; padding: 12px; white-space: pre-wrap; font-family: Arial, sans-serif; }
+    </style>
+</head>
+<body>
+    <h1>Практична робота: структури даних — масиви</h1>
+    <section>
+        <h2>Задача 1. Генератор компліментів</h2>
+        <p>Введіть кількість компліментів, яку хочете отримати.</p>
+        <button onclick="task1()">Отримати компліменти</button>
+        <pre id="result1">Результат:</pre>
+    </section>
+    <section>
+        <h2>Задача 2. Пошук букви в масиві</h2>
+        <p>Введіть букву українського алфавіту, щоб знайти її індекс.</p>
+        <button onclick="task2()">Знайти букву</button>
+        <pre id="result2">Результат:</pre>
+    </section>
+    <script>
+        // Задача 1
+        function task1() {
+            let first = ['Ти неймовірно', 'Ти дуже', 'Ти справді', 'Ти надзвичайно', 'Ти напрочуд', 'Ти винятково', 'Ти особливо', 'Ти дивовижно', 'Ти неабияк', 'Ти по-справжньому'];
+            let second = ['талановита людина', 'розумна людина', 'добра людина', 'творча людина', 'цікава людина', 'щира людина', 'уважна людина', 'відповідальна людина', 'мудра людина', 'наполеглива людина'];
+            let n = prompt('Скільки компліментів хочете отримати? (1–100)');
+
+            while (n !== null && (n.trim() == '' || isNaN(n) || n < 1 || n > 100 || n % 1 != 0)) {
+                n = prompt('Введіть ціле число від 1 до 100:');
+            }
+
+            if (n === null) {
+                document.getElementById('result1').textContent = 'Введення скасовано';
+                return;
+            }
+
+            // Створюємо всі 100 різних компліментів
+            let compliments = [];
+            for (let i = 0; i < first.length; i++) {
+                for (let j = 0; j < second.length; j++) {
+                    compliments.push(first[i] + ' ' + second[j] + '!');
+                }
+            }
+
+            // Вибираємо комплімент і видаляємо його з масиву
+            let result = '';
+            for (let i = 0; i < Number(n); i++) {
+                let index = Math.floor(Math.random() * compliments.length);
+                result += (i + 1) + '. ' + compliments[index] + '\n';
+                compliments.splice(index, 1);
+            }
+            document.getElementById('result1').textContent = result;
+        }
+
+        // Задача 2. Пошук індексу букви
+        function findLetter(array, letter) {
+            for (let i = 0; i < array.length; i++) {
+                if (array[i] == letter) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        function task2() {
+            let alphabet = ['а', 'б', 'в', 'г', 'ґ', 'д', 'е', 'є', 'ж', 'з', 'и', 'і', 'ї', 'й', 'к', 'л', 'м', 'н', 'о', 'п', 'р', 'с', 'т', 'у', 'ф', 'х', 'ц', 'ч', 'ш', 'щ', 'ь', 'ю', 'я'];
+            let letter = prompt('Введіть букву українського алфавіту:');
+            if (letter === null) {
+                document.getElementById('result2').textContent = 'Введення скасовано';
+                return;
+            }
+            let index = findLetter(alphabet, letter.toLowerCase());
+            if (index == -1) {
+                document.getElementById('result2').textContent = '-1 — така буква відсутня';
+            } else {
+                document.getElementById('result2').textContent = 'Індекс: ' + index + '. Номер букви: ' + (index + 1);
+            }
+        }
+    </script>
+</body>
+</html>
