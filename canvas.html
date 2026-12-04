@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практична робота — Canvas</title>
+<style>
+body { background: #eee9fa; font-family: Arial, sans-serif; margin: 20px; color: #222; }
+h1, h2 { color: #24365e; text-align: center; }
+section { background: white; padding: 20px; margin: 20px auto; max-width: 720px; border-radius: 10px; text-align: center; }
+canvas { display: block; margin: 20px auto 0; border: 1px solid #aaa; max-width: 100%; height: auto; }
+input { width: 80px; padding: 8px; }
+button { background: #315bb5; color: white; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Практична робота. Canvas</h1>
+<section>
+<h2>Завдання 1. Трикутники</h2>
+<label for="count">Кількість трикутників:</label>
+<input id="count" type="number" min="1" max="200" value="10">
+<button onclick="drawTriangles()">Намалювати</button>
+<canvas id="triangles" width="640" height="360"></canvas>
+</section>
+<section>
+<h2>Завдання 2. Шахівниця</h2>
+<canvas id="chess" width="400" height="400"></canvas>
+</section>
+<script>
+function drawTriangles() {
+    const canvas = document.getElementById('triangles');
+    const ctx = canvas.getContext('2d');
+    const input = document.getElementById('count');
+    const n = Number(input.value);
+    if (!Number.isInteger(n) || n < 1 || n > 200) {
+        alert('Введіть ціле число від 1 до 200');
+        return;
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const startHue = Math.random() * 360;
+    for (let i = 0; i < n; i++) {
+        const x = 45 + Math.random() * (canvas.width - 90);
+        const y = 45 + Math.random() * (canvas.height - 90);
+        const r = 15 + Math.random() * 30;
+        const a = Math.random() * Math.PI * 2;
+        ctx.beginPath();
+        for (let j = 0; j < 3; j++) {
+            const angle = a + j * 2 * Math.PI / 3;
+            const radius = r * (0.5 + Math.random() * 0.5);
+            const px = x + Math.cos(angle) * radius;
+            const py = y + Math.sin(angle) * radius;
+            if (j === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = `hsl(${(startHue + i * 360 / n) % 360}, 75%, 50%)`;
+        ctx.fill();
+    }
+}
+function drawChessboard() {
+    const canvas = document.getElementById('chess');
+    const ctx = canvas.getContext('2d');
+    const size = 50;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+            ctx.fillStyle = (row + col) % 2 === 0 ? 'white' : 'black';
+            ctx.fillRect(col * size, row * size, size, size);
+            ctx.strokeStyle = 'black';
+            ctx.strokeRect(col * size, row * size, size, size);
+        }
+    }
+}
+drawTriangles();
+drawChessboard();
+</script>
+</body>
+</html>
